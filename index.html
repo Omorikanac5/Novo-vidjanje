@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🎄 Deda Mraz beži od đavola — Stevan & Lidija</title>
+<title>🎄 Novogodišnja misija — Stevan & Lidija</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body {
@@ -51,40 +51,7 @@
   @keyframes fall { to { transform: translateY(105vh); } }
 
   h1.main { font-size:1.5rem; margin:10px 0; text-shadow:0 0 15px #ffd700; }
-  .sub { color:#cfe0ff; font-size:.9rem; margin-bottom:15px; }
-
-  /* IGRA */
-  #gameWrap {
-    width:100%; background:#0a1430; border:2px solid #ffd70055;
-    border-radius:16px; overflow:hidden; position:relative;
-    box-shadow:0 0 30px #00000088; margin-bottom:15px;
-    cursor: pointer;
-  }
-  #game { display:block; width:100%; height:auto; background:#0a1430; touch-action: manipulation; }
-  #gameHint {
-    position:absolute; bottom:8px; left:50%; transform:translateX(-50%);
-    font-size:.75rem; color:#cfe0ff; background:#000000aa; padding:6px 12px; border-radius:8px;
-    pointer-events: none;
-  }
-
-  /* FULLSCREEN DUGME ZA IZLAZ */
-  #exitBtn {
-    display: none;
-    position: absolute;
-    top: 15px; right: 15px;
-    background: rgba(255, 0, 0, 0.7);
-    color: white; border: 2px solid white; border-radius: 50%;
-    width: 45px; height: 45px; font-size: 24px; font-weight: bold;
-    cursor: pointer; z-index: 9999; align-items: center; justify-content: center;
-  }
-
-  #gameWrap:fullscreen { width: 100vw; height: 100vh; border-radius: 0; border: none; display: flex; align-items: center; justify-content: center; background: #0a1430; }
-  #gameWrap:fullscreen canvas { width: 100%; max-height: 100vh; object-fit: contain; }
-  #gameWrap:fullscreen #exitBtn { display: flex; }
-  
-  #gameWrap:-webkit-full-screen { width: 100vw; height: 100vh; border-radius: 0; border: none; display: flex; align-items: center; justify-content: center; background: #0a1430; }
-  #gameWrap:-webkit-full-screen canvas { width: 100%; max-height: 100vh; object-fit: contain; }
-  #gameWrap:-webkit-full-screen #exitBtn { display: flex; }
+  .sub { color:#cfe0ff; font-size:.9rem; margin-bottom:20px; }
 
   /* ODBROJAVANJE */
   .countdown { display:flex; gap:10px; margin:10px 0 20px; flex-wrap:wrap; justify-content:center; }
@@ -92,17 +59,26 @@
   .box .num { font-size:1.8rem; font-weight:bold; color:#ffd700; }
   .box .lbl { font-size:.7rem; color:#cfe0ff; }
 
+  /* PORUKE I PODSETNICI */
   .card { background:#ffffff12; border:1px solid #ffffff30; border-radius:16px; padding:15px 18px; margin:10px 0; width:100%; box-shadow:0 0 25px #00000055; text-align:left; }
   .card h3 { color:#ffd700; margin-bottom:6px; font-size:1rem; }
-  .card p { font-size:.9rem; color:#e6eeff; line-height:1.4; }
+  .card p { font-size:.9rem; color:#e6eeff; line-height:1.5; }
   .warn { border-color:#ffd700; box-shadow:0 0 20px #ffd70055; }
+  
+  .message-box {
+    background: #ffffff10; border-left: 4px solid #ffd700;
+    padding: 20px; margin: 15px 0; border-radius: 0 16px 16px 0;
+    font-size: 1.05rem; line-height: 1.6; text-align: left;
+    font-style: italic; color: #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
 
   /* MUZIKA */
-  .music { margin-top:15px; width:100%; background:#ffffff12; border:1px solid #ffffff30; border-radius:16px; padding:12px; display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
+  .music { margin-top:20px; width:100%; background:#ffffff12; border:1px solid #ffffff30; border-radius:16px; padding:15px; display:flex; flex-direction: column; align-items:center; justify-content:center; gap:10px; }
   .music button {
     background:#ffd700; color:#0b1a3a; border:none; border-radius:10px;
-    padding:10px 14px; font-weight:bold; cursor:pointer; font-size:.9rem;
-    display: flex; align-items: center; gap: 5px;
+    padding:12px 20px; font-weight:bold; cursor:pointer; font-size:1rem;
+    display: flex; align-items: center; gap: 5px; width: 100%; justify-content: center;
   }
   .footer { margin-top:20px; font-size:.75rem; color:#8aa4cc; }
 </style>
@@ -120,16 +96,10 @@
 </div>
 
 <div id="app">
-  <h1 class="main">🎄 Deda Mraz beži od đavola 😈</h1>
-  <p class="sub">Irvasi ga vuku, a mali crveni đavo ne može da ga stigne! 🚀</p>
+  <h1 class="main">🎄 Naša novogodišnja priča</h1>
+  <p class="sub">Polako se pripremamo za 20.12. ✨</p>
 
-  <div id="gameWrap" onclick="enterFullscreen()">
-    <canvas id="game" width="700" height="260"></canvas>
-    <div id="gameHint">👆 Klikni ovde za igru preko celog ekrana</div>
-    <button id="exitBtn" onclick="exitFullscreen(event)">✕</button>
-  </div>
-
-  <h2 style="font-size:1rem; margin-bottom:8px;">⏳ Odbrojavanje do viđanja (20.12.)</h2>
+  <h2 style="font-size:1rem; margin-bottom:8px;">⏳ Odbrojavanje do viđanja</h2>
   <div class="countdown">
     <div class="box"><div class="num" id="d">0</div><div class="lbl">dana</div></div>
     <div class="box"><div class="num" id="h">0</div><div class="lbl">sati</div></div>
@@ -137,27 +107,35 @@
     <div class="box"><div class="num" id="s">0</div><div class="lbl">sek</div></div>
   </div>
 
-  <div class="card">
-    <h3>📌 Podsetnik #1 — 20.12.</h3>
-    <p><strong>Dan za viđanje!</strong> Deda Mraz stiže tačno na ovaj datum. Tu sam, šta god da ti zatreba. 💪</p>
+  <div class="message-box">
+    "Šta god da ti treba slobodno pozovi" 📞
+  </div>
+  
+  <div class="message-box">
+    "Sve drugo čekanje može da bude teško i prazno, ali ono ima smisla samo kad na kraju čekaš osobu do koje ti je zaista stalo — i kad u tom čekanju čuvaš mir i strpljenje za nju." ⏳❤️
   </div>
 
-  <!-- IZMENJENO: Podsetnik sada piše 11:00 -->
+  <div class="card">
+    <h3>📌 Podsetnik #1 — 20.12.</h3>
+    <p><strong>Dan za viđanje!</strong> Tu sam, šta god da ti zatreba. 💪</p>
+  </div>
+
   <div class="card warn">
     <h3>📞 Podsetnik #2 — 19.12. u 11:00</h3>
     <p><strong>OBavezno zvati jedno drugo!</strong><br>
     Stevan → Lidija 📱<br>
     Lidija → Stevan 📱<br>
-    Bez izgovora — đavo se nada da ćemo zaboraviti, ali nećemo! 😈</p>
+    Bez izgovora! 😈</p>
   </div>
 
   <div class="music">
     <button id="musicBtn" onclick="toggleMusic()">▶️ Pusti 90's YU DANCE MEGA MIX</button>
   </div>
 
-  <div class="footer">🎁 Đavo nema šanse. 🎅✨</div>
+  <div class="footer">🎁 Srećni praznici! 🎅✨</div>
 </div>
 
+<!-- Sakriveni YouTube plejer -->
 <div id="ytPlayer" style="position:fixed; bottom:-999px; left:-999px; width:1px; height:1px;"></div>
 
 <script>
@@ -171,24 +149,10 @@ function proveri(){
     document.getElementById('app').style.display = 'flex';
     startApp();
   } else {
-    document.getElementById('err').textContent = "Pogrešna lozinka. Đavo se smeje. 😈";
+    document.getElementById('err').textContent = "Pogrešna lozinka. Pokušaj ponovo. 😈";
   }
 }
 document.getElementById('pass').addEventListener('keydown', e => { if(e.key === 'Enter') proveri(); });
-
-/* ====== FULLSCREEN & IZLAZ ====== */
-function enterFullscreen() {
-  const el = document.getElementById('gameWrap');
-  if (el.requestFullscreen) el.requestFullscreen();
-  else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-  document.getElementById('gameHint').style.display = 'none';
-}
-
-function exitFullscreen(e) {
-  if(e) e.stopPropagation(); // Da ne pokrene ponovo igru
-  if (document.exitFullscreen) document.exitFullscreen();
-  else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-}
 
 /* ====== INTERAKTIVNI NATPIS ====== */
 const bigColors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#a29bfe', '#fd79a8', '#55efc4', '#ffeaa7', '#74b9ff'];
@@ -224,11 +188,18 @@ function sneg(){
 /* ====== MUZIKA ====== */
 let ytPlayer = null; let musicOn = false; let ytReady = false;
 const VIDEO_ID = "tRa-p3nks8A";
+
 function onYouTubeIframeAPIReady(){
   ytPlayer = new YT.Player('ytPlayer', {
     height: '1', width: '1', videoId: VIDEO_ID,
     playerVars: { autoplay: 0, loop: 1, playlist: VIDEO_ID, controls: 0, disablekb: 1, modestbranding: 1 },
-    events: { 'onReady': () => { ytReady = true; } }
+    events: { 
+      'onReady': () => { 
+        ytReady = true; 
+        // POKUŠAJ AUTOMATSKOG PUŠTANJA (ako telefon dozvoli)
+        try { ytPlayer.playVideo(); } catch(e) {}
+      } 
+    }
   });
 }
 const tag = document.createElement('script'); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
@@ -238,7 +209,7 @@ function toggleMusic(){
   if(!ytReady || !ytPlayer){ btn.textContent = "⏳ Učitavanje..."; return; }
   if(!musicOn){
     ytPlayer.playVideo();
-    btn.innerHTML = "⏸️ Pauza (muzika svira u pozadini)";
+    btn.innerHTML = "⏸️ Pauza (muzika svira)";
     btn.style.background = "#55efc4";
     musicOn = true;
   } else {
@@ -249,220 +220,9 @@ function toggleMusic(){
   }
 }
 
-/* =========================================
-   IGRA
-   ========================================= */
-const canvas = document.getElementById('game');
-const ctx = canvas.getContext('2d');
-const W = canvas.width, H = canvas.height;
-
-let gameRunning = false;
-let santa = { x: 80, y: 0, w: 50, h: 60, vy: 0, onGround: true };
-let djavo = { x: -100, y: 0, w: 45, h: 45, active: false };
-let obstacles = [];
-let spawnTimer = 0; let score = 0; let level = 1;
-let gravity = 0.6; let jumpPower = -12.5;
-let groundY = H - 60; 
-
-let krst = { active: false, x: 0, y: 0, timer: 0 };
-let fallen = false;
-let legOffset = 0;
-
-santa.y = groundY - santa.h;
-djavo.y = groundY - djavo.h;
-
-function resetGame(){
-  santa.y = groundY - santa.h; santa.vy = 0; santa.onGround = true;
-  djavo.x = -100; djavo.active = false;
-  obstacles = []; spawnTimer = 0; score = 0; level = 1;
-  krst.active = false; fallen = false;
-}
-
-function jump(){
-  if(!gameRunning || fallen) return;
-  if(santa.onGround){
-    santa.vy = jumpPower;
-    santa.onGround = false;
-  }
-}
-
-canvas.addEventListener('mousedown', jump);
-canvas.addEventListener('touchstart', e => { e.preventDefault(); jump(); });
-document.addEventListener('keydown', e => {
-  if(e.code === 'Space' || e.code === 'ArrowUp'){ e.preventDefault(); jump(); }
-});
-
-function drawGround() {
-  ctx.fillStyle = "#ffffff";
-  ctx.beginPath();
-  ctx.moveTo(0, H);
-  ctx.lineTo(0, groundY);
-  for(let i=0; i<=W; i+=20) {
-    ctx.lineTo(i, groundY + Math.sin(i*0.1 + Date.now()*0.005)*3);
-  }
-  ctx.lineTo(W, H);
-  ctx.fill();
-  
-  ctx.fillStyle = "rgba(0,0,0,0.3)";
-  ctx.beginPath(); ctx.ellipse(santa.x + 30, groundY + 5, 35, 8, 0, 0, Math.PI*2); ctx.fill();
-  if(djavo.active) { ctx.beginPath(); ctx.ellipse(djavo.x + 20, groundY + 5, 20, 5, 0, 0, Math.PI*2); ctx.fill(); }
-}
-
-function drawSanta(x, y) {
-  // Irvasi
-  ctx.fillStyle = "#8B4513";
-  ctx.beginPath(); ctx.ellipse(x+55, y+40, 20, 10, 0, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(x+75, y+35, 6, 0, Math.PI*2); ctx.fill();
-  ctx.strokeStyle = "#D2B48C"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(x+75, y+30); ctx.lineTo(x+70, y+20); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(x+75, y+30); ctx.lineTo(x+80, y+20); ctx.stroke();
-  if(santa.onGround) {
-    ctx.fillRect(x+45, y+45 + Math.sin(legOffset)*3, 4, 10);
-    ctx.fillRect(x+60, y+45 - Math.sin(legOffset)*3, 4, 10);
-  }
-  
-  // Sanke
-  ctx.fillStyle = "#e74c3c";
-  ctx.beginPath(); ctx.roundRect(x+15, y+45, 30, 15, 5); ctx.fill();
-  ctx.strokeStyle = "#f1c40f"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(x+45, y+50); ctx.lineTo(x+60, y+40); ctx.stroke();
-
-  // Deda Mraz
-  ctx.fillStyle = "#e74c3c";
-  ctx.beginPath(); ctx.roundRect(x+20, y+20, 20, 25, 5); ctx.fill();
-  ctx.fillStyle = "#f1c40f";
-  ctx.beginPath(); ctx.arc(x+30, y+15, 10, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = "#ecf0f1";
-  ctx.beginPath(); ctx.arc(x+30, y+20, 8, 0, Math.PI, false); ctx.fill();
-  ctx.fillStyle = "#e74c3c";
-  ctx.beginPath(); ctx.moveTo(x+20, y+15); ctx.quadraticCurveTo(x+30, y-5, x+40, y+15); ctx.fill();
-  ctx.beginPath(); ctx.arc(x+40, y+15, 3, 0, Math.PI*2); ctx.fill();
-}
-
-function drawDjavo(x, y) {
-  ctx.fillStyle = "#e74c3c"; 
-  ctx.beginPath(); ctx.arc(x+20, y+20, 18, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = "#000";
-  ctx.beginPath(); ctx.moveTo(x+8, y+8); ctx.lineTo(x+12, y-5); ctx.lineTo(x+16, y+8); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(x+32, y+8); ctx.lineTo(x+28, y-5); ctx.lineTo(x+24, y+8); ctx.fill();
-  ctx.fillStyle = "#fff";
-  ctx.beginPath(); ctx.arc(x+13, y+15, 4, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(x+27, y+15, 4, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = "#000";
-  ctx.beginPath(); ctx.arc(x+13, y+15, 2, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(x+27, y+15, 2, 0, Math.PI*2); ctx.fill();
-  ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(x+20, y+22, 8, 0, Math.PI, false); ctx.stroke();
-  ctx.strokeStyle = "#e74c3c"; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(x, y+20); ctx.quadraticCurveTo(x-15, y+10, x-10, y+30); ctx.stroke();
-  ctx.fillStyle = "#000"; ctx.beginPath(); ctx.arc(x-10, y+30, 3, 0, Math.PI*2); ctx.fill();
-}
-
-function drawObstacle(o) {
-  ctx.fillStyle = "#8B4513";
-  ctx.fillRect(o.x, o.y, o.w, o.h);
-  ctx.fillRect(o.x+5, o.y-10, 4, o.h+10);
-  ctx.fillRect(o.x+15, o.y-10, 4, o.h+10);
-  ctx.fillRect(o.x+25, o.y-10, 4, o.h+10);
-  ctx.fillStyle = "#fff";
-  ctx.beginPath(); ctx.roundRect(o.x-2, o.y-5, o.w+4, 8, 4); ctx.fill();
-}
-
-function drawKrst(x, y) {
-  ctx.font="50px serif"; ctx.textAlign="center"; 
-  ctx.shadowColor = "#ffd700"; ctx.shadowBlur = 30;
-  ctx.fillText("☦️", x+20, y+40); 
-  ctx.shadowBlur = 0;
-}
-
-function gameLoop(){
-  if(!gameRunning) return;
-  
-  if(santa.onGround) legOffset += 0.2;
-
-  ctx.clearRect(0,0,W,H);
-  ctx.fillStyle = "#0a1430"; ctx.fillRect(0,0,W,H);
-  ctx.fillStyle = "#ffffff";
-  for(let i=0; i<30; i++) {
-    let sx = (i*137 + Date.now()*0.01) % W;
-    let sy = (i*53) % (H - 100);
-    ctx.beginPath(); ctx.arc(sx, sy, Math.random()*1.5, 0, Math.PI*2); ctx.fill();
-  }
-  
-  drawGround();
-
-  santa.vy += gravity;
-  santa.y += santa.vy;
-  if(santa.y >= groundY - santa.h){
-    santa.y = groundY - santa.h;
-    santa.vy = 0;
-    santa.onGround = true;
-  }
-  
-  if(!djavo.active && Math.random() < 0.003) {
-    djavo.active = true;
-    djavo.x = -50;
-  }
-  if(djavo.active) {
-    djavo.x += 4.5;
-    if(djavo.x > santa.x - 60) {
-       djavo.x = santa.x - 60;
-       if(Math.random() < 0.01) djavo.active = false;
-    }
-  }
-
-  spawnTimer++;
-  if(spawnTimer > Math.max(60, 100 - level*5)) {
-    obstacles.push({ x: W, y: groundY - 30, w: 35, h: 30, passed: false });
-    spawnTimer = 0;
-  }
-
-  for(let i = obstacles.length - 1; i >= 0; i--){
-    const o = obstacles[i];
-    o.x -= 6 + (level * 0.5);
-    drawObstacle(o);
-
-    if(!fallen && !krst.active &&
-       o.x < santa.x + santa.w && o.x + o.w > santa.x &&
-       o.y < santa.y + santa.h && o.y + o.h > santa.y){
-      fallen = true; 
-      krst.active = true; 
-      krst.x = santa.x; 
-      krst.y = groundY - 120; 
-      krst.timer = 90; 
-      obstacles = [];
-    }
-
-    if(!o.passed && o.x + o.w < santa.x){ 
-      o.passed = true; score++; 
-      if(score % 5 === 0) level++;
-    }
-    if(o.x + o.w < 0) obstacles.splice(i, 1);
-  }
-
-  if(krst.active){
-    drawKrst(krst.x, krst.y);
-    ctx.fillStyle = "#ffd700"; ctx.font = "bold 16px Segoe UI"; ctx.textAlign = "center";
-    ctx.fillText("☦️ Krst spasava Deda Mraza! ☦️", W/2, 40);
-    krst.timer--;
-    if(krst.timer <= 0){ 
-      krst.active = false; fallen = false; 
-      santa.y = groundY - santa.h; santa.vy = 0; santa.onGround = true; 
-    }
-  }
-
-  if(!krst.active) drawSanta(santa.x, santa.y);
-  if(djavo.active) drawDjavo(djavo.x, djavo.y);
-
-  ctx.fillStyle = "#ffd700"; ctx.font = "bold 18px Segoe UI"; ctx.textAlign = "left";
-  ctx.fillText("Prepreke: " + score + "  |  Nivo: " + level, 15, 30);
-
-  requestAnimationFrame(gameLoop);
-}
-
 function startApp(){
   tick(); setInterval(tick, 1000);
-  sneg(); resetGame(); gameRunning = true; gameLoop();
+  sneg();
 }
 </script>
 </body>
