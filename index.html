@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>☦️ Sveti Nikola beži od đavola — Stevan & Lidija</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #0b1a3a 0%, #1a2f5a 40%, #2d4a7a 100%);
+    color:#fff; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:20px; overflow-x:hidden;
+  }
+
+  /* LOGIN */
+  #login {
+    background:#ffffff12; border:1px solid #ffffff30; border-radius:20px;
+    padding:30px 25px; max-width:360px; width:100%; text-align:center;
+    box-shadow:0 0 40px #00000066;
+  }
+  #login h1 { font-size:1.3rem; color:#ffd700; margin-bottom:8px; }
+  #login p { font-size:.85rem; color:#cfe0ff; margin-bottom:18px; }
+  #login input {
+    width:100%; padding:12px; border-radius:10px; border:1px solid #ffffff33;
+    background:#ffffff10; color:#fff; font-size:1rem; text-align:center; margin-bottom:12px;
+  }
+  #login input::placeholder { color:#8aa4cc; }
+  #login button {
+    width:100%; padding:12px; border-radius:10px; border:none;
+    background:#ffd700; color:#0b1a3a; font-weight:bold; font-size:1rem; cursor:pointer;
+  }
+  #login button:hover { background:#ffe94d; }
+  #login .err { color:#ff6b6b; font-size:.8rem; margin-top:10px; min-height:16px; }
+
+  /* GLAVNA */
+  #app { display:none; flex-direction:column; align-items:center; text-align:center; width:100%; max-width:700px; position:relative; z-index:2; }
+
+  /* INTERAKTIVNI VELIKI NATPIS */
+  #bigMessage {
+    position:fixed;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    font-size: clamp(2rem, 8vw, 5rem);
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-align:center;
+    opacity: 0.12;
+    text-shadow: 0 0 40px currentColor, 0 0 80px currentColor;
+    pointer-events:none;
+    z-index:0;
+    line-height:1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 1s ease;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform:translate(-50%,-50%) scale(1); }
+    50%     { transform:translate(-50%,-50%) scale(1.06); }
+  }
+  @media (max-width:600px){
+    #bigMessage { white-space: normal; font-size: clamp(1.6rem, 10vw, 3rem); }
+  }
+
+  .snow { position:fixed; top:-10px; color:#fff; opacity:.8; animation:fall linear infinite; pointer-events:none; z-index:1; }
+  @keyframes fall { to { transform: translateY(105vh); } }
+
+  h1.main { font-size:1.5rem; margin:10px 0; text-shadow:0 0 15px #ffd700; }
+  .sub { color:#cfe0ff; font-size:.9rem; margin-bottom:15px; }
+
+  /* IGRA */
+  #gameWrap {
+    width:100%; background:#0a1430; border:2px solid #ffd70055;
+    border-radius:16px; overflow:hidden; position:relative;
+    box-shadow:0 0 30px #00000088; margin-bottom:15px;
+  }
+  #game { display:block; width:100%; height:auto; background:#0a1430; touch-action: manipulation; }
+  #gameHint {
+    position:absolute; bottom:8px; left:50%; transform:translateX(-50%);
+    font-size:.7rem; color:#cfe0ff; background:#00000066; padding:4px 10px; border-radius:8px;
+  }
+
+  /* ODBROJAVANJE */
+  .countdown { display:flex; gap:10px; margin:10px 0 20px; flex-wrap:wrap; justify-content:center; }
+  .box { background:#ffffff14; border:1px solid #ffffff33; border-radius:12px; padding:10px 14px; min-width:70px; }
+  .box .num { font-size:1.8rem; font-weight:bold; color:#ffd700; }
+  .box .lbl { font-size:.7rem; color:#cfe0ff; }
+
+  .card {
+    background:#ffffff12; border:1px solid #ffffff30; border-radius:16px;
+    padding:15px 18px; margin:10px 0; width:100%; box-shadow:0 0 25px #00000055; text-align:left;
+  }
+  .card h3 { color:#ffd700; margin-bottom:6px; font-size:1rem; }
+  .card p { font-size:.9rem; color:#e6eeff; line-height:1.4; }
+  .warn { border-color:#ffd700; box-shadow:0 0 20px #ffd70055; }
+
+  /* MUZIKA */
+  .music {
+    margin-top:15px; width:100%; background:#ffffff12; border:1px solid #ffffff30;
+    border-radius:16px; padding:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  .music button {
+    background:#ffd700; color:#0b1a3a; border:none; border-radius:10px;
+    padding:10px 14px; font-weight:bold; cursor:pointer; font-size:.9rem;
+  }
+  .music button:hover { background:#ffe94d; }
+  .music span { font-size:.8rem; color:#cfe0ff; }
+
+  .footer { margin-top:20px; font-size:.75rem; color:#8aa4cc; }
+</style>
+</head>
+<body>
+
+<!-- INTERAKTIVNI VELIKI NATPIS -->
+<div id="bigMessage">TU SAM ŠTA GOD DA TI ZATREBA</div>
+
+<!-- LOGIN -->
+<div id="login">
+  <h1>☦️ Novogodišnja misija</h1>
+  <p>Unesi lozinku da uđeš (samo ti i Lidija znate) 🔐</p>
+  <input type="password" id="pass" placeholder="Lozinka..." autocomplete="off">
+  <button onclick="proveri()">Uđi 🕊️</button>
+  <div class="err" id="err"></div>
+</div>
+
+<!-- GLAVNA STRANICA -->
+<div id="app">
+
+  <h1 class="main">☦️ Sveti Nikola beži od đavola 😈</h1>
+  <p class="sub">Đavo pokušava da ga uhvati — ali ne može. Sveti Nikola je prebrz! 🚀</p>
+
+  <!-- IGRA -->
+  <div id="gameWrap">
+    <canvas id="game" width="700" height="260"></canvas>
+    <div id="gameHint">👆 Tapni / klikni da Sveti Nikola skoči preko prepreke</div>
+  </div>
+
+  <!-- ODBROJAVANJE -->
+  <h2 style="font-size:1rem; margin-bottom:8px;">⏳ Odbrojavanje do viđanja (20.12.)</h2>
+  <div class="countdown">
+    <div class="box"><div class="num" id="d">0</div><div class="lbl">dana</div></div>
+    <div class="box"><div class="num" id="h">0</div><div class="lbl">sati</div></div>
+    <div class="box"><div class="num" id="m">0</div><div class="lbl">min</div></div>
+    <div class="box"><div class="num" id="s">0</div><div class="lbl">sek</div></div>
+  </div>
+
+  <!-- PODSETNICI -->
+  <div class="card">
+    <h3>📌 Podsetnik #1 — 20.12.</h3>
+    <p><strong>Dan za viđanje!</strong> Sveti Nikola stiže tačno na ovaj datum. Tu sam, šta god da ti zatreba. 💪</p>
+  </div>
+
+  <div class="card warn">
+    <h3>📞 Podsetnik #2 — 19.12. u 20:00</h3>
+    <p><strong>OBavezno zvati jedno drugo!</strong><br>
+    Stevan → Lidija 📱<br>
+    Lidija → Stevan 📱<br>
+    Bez izgovora — đavo se nada da ćemo zaboraviti, ali nećemo! 😈</p>
+  </div>
+
+  <!-- MUZIKA -->
+  <div class="music">
+    <button id="musicBtn" onclick="toggleMusic()">▶️ Pusti 90's YU DANCE MEGA MIX</button>
+    <span id="musicStatus">Srpska 90-ta u pozadini</span>
+  </div>
+
+  <div class="footer">☦️ Đavo nema šanse. 🕊️✨</div>
+</div>
+
+<!-- YOUTUBE PLEJER (skriven) -->
+<div id="ytPlayer" style="position:fixed; bottom:-999px; left:-999px; width:1px; height:1px;"></div>
+
+<script>
+/* ====== LOZINKA ====== */
+const LOZINKA = "Bari2026!";
+
+function proveri(){
+  const uneto = document.getElementById('pass').value.trim();
+  if(uneto === LOZINKA){
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('app').style.display = 'flex';
+    startApp();
+  } else {
+    document.getElementById('err').textContent = "Pogrešna lozinka. Đavo se smeje. 😈";
+  }
+}
+document.getElementById('pass').addEventListener('keydown', e => {
+  if(e.key === 'Enter') proveri();
+});
+
+/* ====== INTERAKTIVNI NATPIS — MENJA BOJE ====== */
+const bigColors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#a29bfe', '#fd79a8', '#55efc4', '#ffeaa7', '#74b9ff'];
+let bigIndex = 0;
+function changeBigColor(){
+  const el = document.getElementById('bigMessage');
+  el.style.color = bigColors[bigIndex];
+  bigIndex = (bigIndex + 1) % bigColors.length;
+}
+setInterval(changeBigColor, 1500);
+
+/* ====== ODBROJAVANJE ====== */
+let target = new Date(new Date().getFullYear(), 11, 20, 0, 0, 0).getTime();
+if (Date.now() > target) target = new Date(new Date().getFullYear()+1, 11, 20, 0, 0, 0).getTime();
+
+function tick(){
+  let diff = target - Date.now();
+  if (diff < 0) diff = 0;
+  document.getElementById('d').textContent = Math.floor(diff / 86400000);
+  document.getElementById('h').textContent = Math.floor(diff % 86400000 / 3600000);
+  document.getElementById('m').textContent = Math.floor(diff % 3600000 / 60000);
+  document.getElementById('s').textContent = Math.floor(diff % 60000 / 1000);
+}
+
+/* ====== SNEG ====== */
+function sneg(){
+  for(let i=0;i<40;i++){
+    const f = document.createElement('div');
+    f.className = 'snow';
+    f.textContent = '❄';
+    f.style.left = Math.random()*100 + 'vw';
+    f.style.fontSize = (10 + Math.random()*14) + 'px';
+    f.style.animationDuration = (5 + Math.random()*8) + 's';
+    f.style.animationDelay = (Math.random()*5) + 's';
+    document.body.appendChild(f);
+  }
+}
+
+/* ====== MUZIKA ====== */
+let ytPlayer = null;
+let musicOn = false;
+let ytReady = false;
+const VIDEO_ID = "tRa-p3nks8A";
+
+function onYouTubeIframeAPIReady(){
+  ytPlayer = new YT.Player('ytPlayer', {
+    height: '1', width: '1',
+    videoId: VIDEO_ID,
+    playerVars: {
+      autoplay: 0, loop: 1, playlist: VIDEO_ID,
+      controls: 0, disablekb: 1, modestbranding: 1
+    },
+    events: { 'onReady': () => { ytReady = true; } }
+  });
+}
+const tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(tag);
+
+function toggleMusic(){
+  const btn = document.getElementById('musicBtn');
+  if(!ytReady || !ytPlayer){
+    document.getElementById('musicStatus').textContent = "Sačekaj sekund, učitava se...";
+    return;
+  }
+  if(!musicOn){
+    ytPlayer.playVideo();
+    btn.textContent = "⏸️ Pauza";
+    musicOn = true;
+    document.getElementById('musicStatus').textContent = "90's YU DANCE MEGA MIX 🎶";
+  } else {
+    ytPlayer.pauseVideo();
+    btn.textContent = "▶️ Pusti 90's YU DANCE MEGA MIX";
+    musicOn = false;
+  }
+}
+
+/* ====== IGRA: Sveti Nikola beži od đavola ====== */
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+
+let gameRunning = false;
+let svNikola = { x: 80, y: H - 70, w: 50, h: 50, vy: 0, onGround: true };
+let djavo = { x: -80, y: H - 70, w: 50, h: 50 };
+let obstacles = [];
+let spawnTimer = 0;
+let djavoTimer = 0;
+let score = 0;
+let gravity = 0.9;
+let jumpPower = -14;
+
+/* Pravoslavni krst — spasava */
+let krst = { active: false, x: 0, y: 0, timer: 0, w: 60, h: 60 };
+let level = 1;
+let fallen = false;
+
+function resetGame(){
+  svNikola.y = H - 70; svNikola.vy = 0; svNikola.onGround = true;
+  djavo.x = -80;
+  obstacles = []; spawnTimer = 0; djavoTimer = 0; score = 0;
+  krst.active = false; fallen = false;
+}
+
+function jump(){
+  if(!gameRunning) return;
+  if(svNikola.onGround && !fallen){
+    svNikola.vy = jumpPower;
+    svNikola.onGround = false;
+  }
+}
+
+canvas.addEventListener('mousedown', jump);
+canvas.addEventListener('touchstart', e => { e.preventDefault(); jump(); });
+document.addEventListener('keydown', e => {
+  if(e.code === 'Space' || e.code === 'ArrowUp'){ e.preventDefault(); jump(); }
+});
+
+function spawnObstacle(){
+  obstacles.push({ x: W, y: H - 45, w: 35, h: 30, passed:false });
+}
+function drawNikola(x,y){ ctx.font="50px serif"; ctx.textAlign="center"; ctx.fillText("🧔", x+25, y+40); }
+function drawDjavo(x,y){ ctx.font="45px serif"; ctx.textAlign="center"; ctx.fillText("😈", x+25, y+38); }
+function drawObstacle(o){ ctx.font="30px serif"; ctx.textAlign="center"; ctx.fillText("🔥", o.x+17, o.y+28); }
+
+/* PRAVOSLAVNI KRST ☦️ */
+function drawKrst(x,y){
+  ctx.font="64px serif"; ctx.textAlign="center";
+  ctx.shadowColor = "#ffd700"; ctx.shadowBlur = 35;
+  ctx.fillText("☦️", x+30, y+52);
+  ctx.shadowBlur = 0;
+}
+
+function gameLoop(){
+  if(!gameRunning) return;
+  ctx.clearRect(0,0,W,H);
+
+  // Pozadina
+  ctx.fillStyle="#0a1430"; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#ffffff11";
+  for(let i=0;i<50;i++){
+    ctx.beginPath();
+    ctx.arc((i*137 + Date.now()/50) % W, (i*53) % H, 2, 0, Math.PI*2);
+    ctx.fill();
+  }
+  ctx.fillStyle="#ffffff22"; ctx.fillRect(0, H-25, W, 25);
+
+  // Sveti Nikola
+  svNikola.vy += gravity;
+  svNikola.y += svNikola.vy;
+  if(svNikola.y >= H - 70){
+    svNikola.y = H - 70;
+    svNikola.vy = 0;
+    svNikola.onGround = true;
+  }
+  drawNikola(svNikola.x, svNikola.y);
+
+  // Đavo — juri ali NIKAD ne uhvati
+  if(djavoTimer > 0){
+    djavoTimer--;
+    djavo.x += 3;
+    if(djavo.x > svNikola.x - 40) djavo.x = svNikola.x - 40;
+  } else {
+    djavo.x = -80;
+    if(Math.random() < 0.005) djavoTimer = 120;
+  }
+  if(djavo.x > -80) drawDjavo(djavo.x, djavo.y);
+
+  // Prepreke
+  spawnTimer++;
+  if(spawnTimer > 90){ spawnObstacle(); spawnTimer = 0; }
+
+  for(let i = obstacles.length - 1; i >= 0; i--){
+    const o = obstacles[i];
+    o.x -= 6;
+    drawObstacle(o);
+
+    // Sudar — Sveti Nikola "padne", pojavljuje se PRAVOSLAVNI krst
+    if(!fallen && !krst.active &&
+       o.x < svNikola.x + svNikola.w && o.x + o.w > svNikola.x &&
+       o.y < svNikola.y + svNikola.h && o.y + o.h > svNikola.y){
+      fallen = true;
+      krst.active = true;
+      krst.x = svNikola.x;
+      krst.y = H - 120;
+      krst.timer = 90;
+      obstacles = [];
+    }
+
+    if(!o.passed && o.x + o.w < svNikola.x){
+      o.passed = true; score++;
+      if(score % 5 === 0) level++;
+    }
+
+    if(o.x + o.w < 0) obstacles.splice(i, 1);
+  }
+
+  // PRAVOSLAVNI KRST — spasava i nastavlja igru
+  if(krst.active){
+    drawKrst(krst.x, krst.y);
+    ctx.fillStyle = "#ffd700";
+    ctx.font = "bold 18px Segoe UI";
+    ctx.textAlign = "center";
+    ctx.fillText("☦️ Pravoslavni krst spasava! Nastavljamo dalje... ☦️", W/2, 40);
+    krst.timer--;
+    if(krst.timer <= 0){
+      krst.active = false;
+      fallen = false;
+      svNikola.y = H - 70;
+      svNikola.vy = 0;
+      svNikola.onGround = true;
+    }
+  }
+
+  // Score i nivo
+  ctx.fillStyle = "#ffd700";
+  ctx.font = "bold 18px Segoe UI";
+  ctx.textAlign = "left";
+  ctx.fillText("Prepreke: " + score + "  |  Nivo: " + level, 15, 30);
+
+  if(djavo.x > -80){
+    ctx.fillStyle = "#ff6b6b";
+    ctx.font = "14px Segoe UI";
+    ctx.fillText("Đavo te juri... ali ne može! 😈", 15, 55);
+  }
+
+  requestAnimationFrame(gameLoop);
+}
+
+function startApp(){
+  tick(); setInterval(tick, 1000);
+  sneg();
+  resetGame();
+  gameRunning = true;
+  gameLoop();
+}
+</script>
+
+</body>
+</html>
