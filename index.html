@@ -34,7 +34,6 @@
   /* GLAVNA */
   #app { display:none; flex-direction:column; align-items:center; text-align:center; width:100%; max-width:700px; position:relative; z-index:2; }
 
-  /* INTERAKTIVNI NATPIS */
   #bigMessage {
     position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
     font-size: clamp(2rem, 8vw, 5rem); font-weight: 900; letter-spacing: 4px;
@@ -68,11 +67,24 @@
     pointer-events: none;
   }
 
-  /* FULLSCREEN */
+  /* FULLSCREEN DUGME ZA IZLAZ */
+  #exitBtn {
+    display: none;
+    position: absolute;
+    top: 15px; right: 15px;
+    background: rgba(255, 0, 0, 0.7);
+    color: white; border: 2px solid white; border-radius: 50%;
+    width: 45px; height: 45px; font-size: 24px; font-weight: bold;
+    cursor: pointer; z-index: 9999; align-items: center; justify-content: center;
+  }
+
   #gameWrap:fullscreen { width: 100vw; height: 100vh; border-radius: 0; border: none; display: flex; align-items: center; justify-content: center; background: #0a1430; }
   #gameWrap:fullscreen canvas { width: 100%; max-height: 100vh; object-fit: contain; }
+  #gameWrap:fullscreen #exitBtn { display: flex; }
+  
   #gameWrap:-webkit-full-screen { width: 100vw; height: 100vh; border-radius: 0; border: none; display: flex; align-items: center; justify-content: center; background: #0a1430; }
   #gameWrap:-webkit-full-screen canvas { width: 100%; max-height: 100vh; object-fit: contain; }
+  #gameWrap:-webkit-full-screen #exitBtn { display: flex; }
 
   /* ODBROJAVANJE */
   .countdown { display:flex; gap:10px; margin:10px 0 20px; flex-wrap:wrap; justify-content:center; }
@@ -109,11 +121,12 @@
 
 <div id="app">
   <h1 class="main">🎄 Deda Mraz beži od đavola 😈</h1>
-  <p class="sub">Mali crveni đavo ga juri, ali Deda Mraz je prebrz! 🚀</p>
+  <p class="sub">Irvasi ga vuku, a mali crveni đavo ne može da ga stigne! 🚀</p>
 
   <div id="gameWrap" onclick="enterFullscreen()">
     <canvas id="game" width="700" height="260"></canvas>
     <div id="gameHint">👆 Klikni ovde za igru preko celog ekrana</div>
+    <button id="exitBtn" onclick="exitFullscreen(event)">✕</button>
   </div>
 
   <h2 style="font-size:1rem; margin-bottom:8px;">⏳ Odbrojavanje do viđanja (20.12.)</h2>
@@ -129,8 +142,9 @@
     <p><strong>Dan za viđanje!</strong> Deda Mraz stiže tačno na ovaj datum. Tu sam, šta god da ti zatreba. 💪</p>
   </div>
 
+  <!-- IZMENJENO: Podsetnik sada piše 11:00 -->
   <div class="card warn">
-    <h3>📞 Podsetnik #2 — 19.12. u 20:00</h3>
+    <h3>📞 Podsetnik #2 — 19.12. u 11:00</h3>
     <p><strong>OBavezno zvati jedno drugo!</strong><br>
     Stevan → Lidija 📱<br>
     Lidija → Stevan 📱<br>
@@ -147,8 +161,9 @@
 <div id="ytPlayer" style="position:fixed; bottom:-999px; left:-999px; width:1px; height:1px;"></div>
 
 <script>
-/* LOZINKA */
+/* ====== LOZINKA ====== */
 const LOZINKA = "Bari2026!";
+
 function proveri(){
   const uneto = document.getElementById('pass').value.trim();
   if(uneto === LOZINKA){
@@ -161,7 +176,7 @@ function proveri(){
 }
 document.getElementById('pass').addEventListener('keydown', e => { if(e.key === 'Enter') proveri(); });
 
-/* FULLSCREEN */
+/* ====== FULLSCREEN & IZLAZ ====== */
 function enterFullscreen() {
   const el = document.getElementById('gameWrap');
   if (el.requestFullscreen) el.requestFullscreen();
@@ -169,7 +184,13 @@ function enterFullscreen() {
   document.getElementById('gameHint').style.display = 'none';
 }
 
-/* NATPIS BOJE */
+function exitFullscreen(e) {
+  if(e) e.stopPropagation(); // Da ne pokrene ponovo igru
+  if (document.exitFullscreen) document.exitFullscreen();
+  else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+}
+
+/* ====== INTERAKTIVNI NATPIS ====== */
 const bigColors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#a29bfe', '#fd79a8', '#55efc4', '#ffeaa7', '#74b9ff'];
 let bigIndex = 0;
 function changeBigColor(){
@@ -179,7 +200,7 @@ function changeBigColor(){
 }
 setInterval(changeBigColor, 1500);
 
-/* ODBROJAVANJE */
+/* ====== ODBROJAVANJE ====== */
 let target = new Date(new Date().getFullYear(), 11, 20, 0, 0, 0).getTime();
 if (Date.now() > target) target = new Date(new Date().getFullYear()+1, 11, 20, 0, 0, 0).getTime();
 function tick(){
@@ -190,7 +211,7 @@ function tick(){
   document.getElementById('s').textContent = Math.floor(diff % 60000 / 1000);
 }
 
-/* SNEG */
+/* ====== SNEG ====== */
 function sneg(){
   for(let i=0;i<40;i++){
     const f = document.createElement('div'); f.className = 'snowflake'; f.textContent = '❄';
@@ -200,7 +221,7 @@ function sneg(){
   }
 }
 
-/* MUZIKA */
+/* ====== MUZIKA ====== */
 let ytPlayer = null; let musicOn = false; let ytReady = false;
 const VIDEO_ID = "tRa-p3nks8A";
 function onYouTubeIframeAPIReady(){
@@ -217,7 +238,7 @@ function toggleMusic(){
   if(!ytReady || !ytPlayer){ btn.textContent = "⏳ Učitavanje..."; return; }
   if(!musicOn){
     ytPlayer.playVideo();
-    btn.innerHTML = "⏸️ Pauza (muzika svira)";
+    btn.innerHTML = "⏸️ Pauza (muzika svira u pozadini)";
     btn.style.background = "#55efc4";
     musicOn = true;
   } else {
@@ -229,7 +250,7 @@ function toggleMusic(){
 }
 
 /* =========================================
-   NOVA, NAPREDNA IGRA (Grafika i Logika)
+   IGRA
    ========================================= */
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -237,16 +258,16 @@ const W = canvas.width, H = canvas.height;
 
 let gameRunning = false;
 let santa = { x: 80, y: 0, w: 50, h: 60, vy: 0, onGround: true };
-let djavo = { x: -100, y: 0, w: 40, h: 40, active: false };
+let djavo = { x: -100, y: 0, w: 45, h: 45, active: false };
 let obstacles = [];
 let spawnTimer = 0; let score = 0; let level = 1;
 let gravity = 0.6; let jumpPower = -12.5;
-let groundY = H - 60; // Visina tla
+let groundY = H - 60; 
 
 let krst = { active: false, x: 0, y: 0, timer: 0 };
 let fallen = false;
+let legOffset = 0;
 
-// Podešavanje početnih pozicija
 santa.y = groundY - santa.h;
 djavo.y = groundY - djavo.h;
 
@@ -265,16 +286,13 @@ function jump(){
   }
 }
 
-// Kontrole za skakanje
 canvas.addEventListener('mousedown', jump);
 canvas.addEventListener('touchstart', e => { e.preventDefault(); jump(); });
 document.addEventListener('keydown', e => {
   if(e.code === 'Space' || e.code === 'ArrowUp'){ e.preventDefault(); jump(); }
 });
 
-// Funkcije za crtanje grafike
 function drawGround() {
-  // Sneg na tlu
   ctx.fillStyle = "#ffffff";
   ctx.beginPath();
   ctx.moveTo(0, H);
@@ -285,82 +303,69 @@ function drawGround() {
   ctx.lineTo(W, H);
   ctx.fill();
   
-  // Senke ispod likova
   ctx.fillStyle = "rgba(0,0,0,0.3)";
-  ctx.beginPath(); ctx.ellipse(santa.x + 25, groundY + 5, 25, 5, 0, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(santa.x + 30, groundY + 5, 35, 8, 0, 0, Math.PI*2); ctx.fill();
   if(djavo.active) { ctx.beginPath(); ctx.ellipse(djavo.x + 20, groundY + 5, 20, 5, 0, 0, Math.PI*2); ctx.fill(); }
 }
 
 function drawSanta(x, y) {
-  // Telo (crveni kaput)
-  ctx.fillStyle = "#e74c3c";
-  ctx.beginPath(); ctx.roundRect(x+10, y+20, 30, 35, 10); ctx.fill();
-  
-  // Glava
-  ctx.fillStyle = "#f1c40f"; // Ten
-  ctx.beginPath(); ctx.arc(x+25, y+15, 15, 0, Math.PI*2); ctx.fill();
-  
-  // Brada (bela)
-  ctx.fillStyle = "#ecf0f1";
-  ctx.beginPath(); ctx.arc(x+25, y+25, 12, 0, Math.PI, false); ctx.fill();
-  
-  // Kapa
-  ctx.fillStyle = "#e74c3c";
-  ctx.beginPath(); ctx.moveTo(x+10, y+15); ctx.quadraticCurveTo(x+25, y-15, x+40, y+15); ctx.fill();
-  ctx.beginPath(); ctx.arc(x+40, y+15, 5, 0, Math.PI*2); ctx.fill(); // Pompon
-  
-  // Oči
-  ctx.fillStyle = "#000";
-  ctx.beginPath(); ctx.arc(x+20, y+12, 2, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(x+30, y+12, 2, 0, Math.PI*2); ctx.fill();
-
-  // Noge (cizme)
-  ctx.fillStyle = "#000";
+  // Irvasi
+  ctx.fillStyle = "#8B4513";
+  ctx.beginPath(); ctx.ellipse(x+55, y+40, 20, 10, 0, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x+75, y+35, 6, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = "#D2B48C"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(x+75, y+30); ctx.lineTo(x+70, y+20); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x+75, y+30); ctx.lineTo(x+80, y+20); ctx.stroke();
   if(santa.onGround) {
-    ctx.fillRect(x+12, y+55, 10, 10);
-    ctx.fillRect(x+28, y+55, 10, 10);
-  } else {
-    ctx.fillRect(x+10, y+50, 10, 10); // Noge skupljene u skoku
-    ctx.fillRect(x+30, y+50, 10, 10);
+    ctx.fillRect(x+45, y+45 + Math.sin(legOffset)*3, 4, 10);
+    ctx.fillRect(x+60, y+45 - Math.sin(legOffset)*3, 4, 10);
   }
+  
+  // Sanke
+  ctx.fillStyle = "#e74c3c";
+  ctx.beginPath(); ctx.roundRect(x+15, y+45, 30, 15, 5); ctx.fill();
+  ctx.strokeStyle = "#f1c40f"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(x+45, y+50); ctx.lineTo(x+60, y+40); ctx.stroke();
+
+  // Deda Mraz
+  ctx.fillStyle = "#e74c3c";
+  ctx.beginPath(); ctx.roundRect(x+20, y+20, 20, 25, 5); ctx.fill();
+  ctx.fillStyle = "#f1c40f";
+  ctx.beginPath(); ctx.arc(x+30, y+15, 10, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#ecf0f1";
+  ctx.beginPath(); ctx.arc(x+30, y+20, 8, 0, Math.PI, false); ctx.fill();
+  ctx.fillStyle = "#e74c3c";
+  ctx.beginPath(); ctx.moveTo(x+20, y+15); ctx.quadraticCurveTo(x+30, y-5, x+40, y+15); ctx.fill();
+  ctx.beginPath(); ctx.arc(x+40, y+15, 3, 0, Math.PI*2); ctx.fill();
 }
 
 function drawDjavo(x, y) {
-  // Telo (mali crveni đavo)
-  ctx.fillStyle = "#c0392b";
+  ctx.fillStyle = "#e74c3c"; 
   ctx.beginPath(); ctx.arc(x+20, y+20, 18, 0, Math.PI*2); ctx.fill();
-  
-  // Rogovi
   ctx.fillStyle = "#000";
-  ctx.beginPath(); ctx.moveTo(x+8, y+8); ctx.lineTo(x+15, y-5); ctx.lineTo(x+18, y+8); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(x+32, y+8); ctx.lineTo(x+25, y-5); ctx.lineTo(x+22, y+8); ctx.fill();
-  
-  // Oči
-  ctx.fillStyle = "#f1c40f";
-  ctx.beginPath(); ctx.arc(x+14, y+18, 4, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(x+26, y+18, 4, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x+8, y+8); ctx.lineTo(x+12, y-5); ctx.lineTo(x+16, y+8); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x+32, y+8); ctx.lineTo(x+28, y-5); ctx.lineTo(x+24, y+8); ctx.fill();
+  ctx.fillStyle = "#fff";
+  ctx.beginPath(); ctx.arc(x+13, y+15, 4, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x+27, y+15, 4, 0, Math.PI*2); ctx.fill();
   ctx.fillStyle = "#000";
-  ctx.beginPath(); ctx.arc(x+14, y+18, 2, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(x+26, y+18, 2, 0, Math.PI*2); ctx.fill();
-
-  // Zli osmeh
+  ctx.beginPath(); ctx.arc(x+13, y+15, 2, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x+27, y+15, 2, 0, Math.PI*2); ctx.fill();
   ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(x+20, y+24, 8, 0, Math.PI, false); ctx.stroke();
-  
-  // Rep
-  ctx.strokeStyle = "#c0392b"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(x+20, y+22, 8, 0, Math.PI, false); ctx.stroke();
+  ctx.strokeStyle = "#e74c3c"; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(x, y+20); ctx.quadraticCurveTo(x-15, y+10, x-10, y+30); ctx.stroke();
   ctx.fillStyle = "#000"; ctx.beginPath(); ctx.arc(x-10, y+30, 3, 0, Math.PI*2); ctx.fill();
 }
 
 function drawObstacle(o) {
-  // Prepreka: Sneg / Ledeni blok
-  ctx.fillStyle = "#3498db";
-  ctx.beginPath(); ctx.roundRect(o.x, o.y, o.w, o.h, 5); ctx.fill();
-  
-  // Malo belog snega na vrhu
-  ctx.fillStyle = "#ecf0f1";
-  ctx.beginPath(); ctx.roundRect(o.x-2, o.y-5, o.w+4, 10, 5); ctx.fill();
+  ctx.fillStyle = "#8B4513";
+  ctx.fillRect(o.x, o.y, o.w, o.h);
+  ctx.fillRect(o.x+5, o.y-10, 4, o.h+10);
+  ctx.fillRect(o.x+15, o.y-10, 4, o.h+10);
+  ctx.fillRect(o.x+25, o.y-10, 4, o.h+10);
+  ctx.fillStyle = "#fff";
+  ctx.beginPath(); ctx.roundRect(o.x-2, o.y-5, o.w+4, 8, 4); ctx.fill();
 }
 
 function drawKrst(x, y) {
@@ -370,11 +375,11 @@ function drawKrst(x, y) {
   ctx.shadowBlur = 0;
 }
 
-// Glavna petlja igre
 function gameLoop(){
   if(!gameRunning) return;
   
-  // Čišćenje ekrana i pozadina (noćno nebo sa zvezdama)
+  if(santa.onGround) legOffset += 0.2;
+
   ctx.clearRect(0,0,W,H);
   ctx.fillStyle = "#0a1430"; ctx.fillRect(0,0,W,H);
   ctx.fillStyle = "#ffffff";
@@ -386,7 +391,6 @@ function gameLoop(){
   
   drawGround();
 
-  // Fizika Deda Mraza
   santa.vy += gravity;
   santa.y += santa.vy;
   if(santa.y >= groundY - santa.h){
@@ -395,40 +399,29 @@ function gameLoop(){
     santa.onGround = true;
   }
   
-  // Đavo logika
-  if(!djavo.active && Math.random() < 0.003) { // Pojavljuje se povremeno
+  if(!djavo.active && Math.random() < 0.003) {
     djavo.active = true;
     djavo.x = -50;
   }
   if(djavo.active) {
-    // Ubrzava se kako bi sustigao, ali NIKAD ne uspeva da uhvati (zaustavlja se na -40)
     djavo.x += 4.5;
     if(djavo.x > santa.x - 60) {
-       djavo.x = santa.x - 60; // Zaustavlja se iza Deda Mraza
-       if(Math.random() < 0.01) djavo.active = false; // Ponekad odustane
+       djavo.x = santa.x - 60;
+       if(Math.random() < 0.01) djavo.active = false;
     }
   }
 
-  // Prepreke
   spawnTimer++;
-  if(spawnTimer > Math.max(60, 100 - level*5)) { // Ubrzava se sa nivoima
-    obstacles.push({ 
-      x: W, 
-      y: groundY - 30, 
-      w: 30, 
-      h: 30, 
-      passed: false 
-    });
+  if(spawnTimer > Math.max(60, 100 - level*5)) {
+    obstacles.push({ x: W, y: groundY - 30, w: 35, h: 30, passed: false });
     spawnTimer = 0;
   }
 
-  // Crtanje i logika prepreka
   for(let i = obstacles.length - 1; i >= 0; i--){
     const o = obstacles[i];
-    o.x -= 6 + (level * 0.5); // Brzina prepreka raste
+    o.x -= 6 + (level * 0.5);
     drawObstacle(o);
 
-    // Detekcija sudara
     if(!fallen && !krst.active &&
        o.x < santa.x + santa.w && o.x + o.w > santa.x &&
        o.y < santa.y + santa.h && o.y + o.h > santa.y){
@@ -437,19 +430,16 @@ function gameLoop(){
       krst.x = santa.x; 
       krst.y = groundY - 120; 
       krst.timer = 90; 
-      obstacles = []; // Čisti prepreke dok ne ozdravi
+      obstacles = [];
     }
 
-    // Prošao prepreku
     if(!o.passed && o.x + o.w < santa.x){ 
       o.passed = true; score++; 
-      if(score % 5 === 0) level++; // Nivo raste
+      if(score % 5 === 0) level++;
     }
-    
     if(o.x + o.w < 0) obstacles.splice(i, 1);
   }
 
-  // Logika Krsta (Spas)
   if(krst.active){
     drawKrst(krst.x, krst.y);
     ctx.fillStyle = "#ffd700"; ctx.font = "bold 16px Segoe UI"; ctx.textAlign = "center";
@@ -461,11 +451,9 @@ function gameLoop(){
     }
   }
 
-  // Crtanje likova
   if(!krst.active) drawSanta(santa.x, santa.y);
   if(djavo.active) drawDjavo(djavo.x, djavo.y);
 
-  // UI (Rezultat)
   ctx.fillStyle = "#ffd700"; ctx.font = "bold 18px Segoe UI"; ctx.textAlign = "left";
   ctx.fillText("Prepreke: " + score + "  |  Nivo: " + level, 15, 30);
 
